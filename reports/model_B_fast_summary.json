@@ -1,0 +1,39 @@
+{
+  "best": {
+    "pr": 0.9475462934483523,
+    "name": "xgb_d8_lr0.1",
+    "depth": 8,
+    "lr": 0.1
+  },
+  "thresholds": {
+    "baseline_base_rate": 1.1,
+    "baseline_rule": 0.5,
+    "logreg": 0.33,
+    "logreg_balanced": 0.62,
+    "random_forest": 0.24,
+    "xgb_best": 0.27,
+    "xgb_weighted": 0.5700000000000001,
+    "xgb_best_calibrated": 0.24
+  },
+  "bootstrap_xgb_vs_rf": {
+    "auc_1_ci": [
+      0.9652065117473176,
+      0.9669452757524097
+    ],
+    "auc_2_ci": [
+      0.9698954890300934,
+      0.9714645563158263
+    ],
+    "diff_mean": 0.004609624974738471,
+    "diff_ci": [
+      0.004297770775997861,
+      0.004972796715626263
+    ],
+    "n": 300000
+  },
+  "base_rate_train": 0.21360670030117035,
+  "n_train": 2807426,
+  "n_val": 595195,
+  "n_test": 1206245,
+  "profile": "fast"
+}

@@ -1,0 +1,6 @@
+rule,rows_affected,note
+R1 status column,4728732,Completed / Cancelled / Diverted
+R2 sched_dep_hour / sched_arr_hour,4728732,CRSArrTime==2400 mapped to hour 0: 2
+R3 CRSElapsedTime repaired,45,route median used: 45; left NaN: 0
+R4 use_model_a,4608866,"completed flights 4,608,866; lost to a missing input 0"
+R4 use_model_b,4608866,lost vs Model A: 0

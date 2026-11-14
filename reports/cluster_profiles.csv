@@ -1,0 +1,6 @@
+cluster_id,log_volume,avg_dep_delay,dep_delay_rate,avg_taxi_out,cancel_rate,late_aircraft_share,weather_share,flights,cluster_name,airports,actions,ua_hubs
+0,4.01,11.216,0.214,16.546,0.028,0.383,0.088,12662.721,small-volume / cancellation-prone,43,"light-touch monitoring, keep spare aircraft and crew, decide cancellations early",
+1,4.281,8.235,0.19,15.802,0.013,0.382,0.057,26609.293,punctual / stable,41,"maintain; use as the benchmark, routine monitoring","IAD, LAX"
+2,4.827,14.315,0.274,17.312,0.018,0.445,0.044,83756.25,high-delay / high-volume,24,"add schedule buffers in the worst hours and monitor departure delay hourly, tight gate and turnaround management, protect the first wave of departures","IAH, DEN, SFO"
+3,4.984,14.465,0.247,24.855,0.044,0.413,0.063,106521.429,long-taxi / cancellation-prone,7,"ground-flow and departure sequencing work, watch taxi-out excess, keep spare aircraft and crew, decide cancellations early","ORD, EWR"
+4,3.757,15.287,0.255,18.511,0.029,0.265,0.206,5756.4,weather-exposed / local-cause,5,"pre-plan weather contingencies and recovery capacity, look at local causes first",

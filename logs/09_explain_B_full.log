@@ -1,0 +1,46 @@
+[13:27:25] Explaining Model B on a random sample of 20,000 test flights
+[13:27:25] START SHAP values
+[13:28:54] DONE  SHAP values in 89.5 s
+[13:28:54] Global importance (mean |SHAP|), top 12:
+               feature  mean_abs_shap
+             dep_delay         3.1960
+              distance         0.8242
+           crs_elapsed         0.7853
+              taxi_out         0.5115
+       taxi_out_excess         0.4336
+             dest_code         0.2012
+       wheels_off_hour         0.1690
+carrier_delay_rate_30d         0.1342
+          carrier_code         0.1332
+        sched_dep_hour         0.1258
+     origin_flights_7d         0.1220
+ network_delay_rate_1d         0.1016
+[13:29:02] # Model B explanations
+
+## Global importance (mean |SHAP|)
+```
+               feature  mean_abs_shap
+             dep_delay         3.1960
+              distance         0.8242
+           crs_elapsed         0.7853
+              taxi_out         0.5115
+       taxi_out_excess         0.4336
+             dest_code         0.2012
+       wheels_off_hour         0.1690
+carrier_delay_rate_30d         0.1342
+          carrier_code         0.1332
+        sched_dep_hour         0.1258
+```
+
+## correct high-risk
+WN CLT-BNA on 2026-07-21, scheduled hour 20; predicted risk 100.0%; actual: delayed 15+ min.
+Top contributions: dep_delay +9.15; taxi_out +4.30; crs_elapsed +3.53; taxi_out_excess +2.42; distance -1.17; carrier_delay_rate_30d +0.28; origin_delay_rate_7d -0.23; dest_code +0.18
+
+## false alarm
+B6 JFK-VRB on 2026-07-05, scheduled hour 10; predicted risk 99.3%; actual: on time.
+Top contributions: dep_delay +7.68; taxi_out_excess -0.62; crs_elapsed -0.59; taxi_out -0.37; wheels_off_hour -0.18; month +0.15; day_of_month -0.15; carrier_code +0.15
+
+## missed delay
+AA CHS-CLT on 2026-08-26, scheduled hour 14; predicted risk 0.2%; actual: delayed 15+ min.
+Top contributions: dep_delay -2.54; distance -1.59; crs_elapsed +0.93; taxi_out -0.84; taxi_out_excess -0.47; dest_code -0.34; network_delay_rate_1d -0.18; wheels_off_hour -0.15
+

@@ -1,0 +1,15 @@
+[11:56:33] START load 8 monthly zips
+[11:56:37] month 1:   544,003 rows x 46 cols, 68 MB in RAM
+[11:56:42] month 2:   515,037 rows x 46 cols, 65 MB in RAM
+[11:56:49] month 3:   612,102 rows x 46 cols, 77 MB in RAM
+[11:56:55] month 4:   597,919 rows x 46 cols, 75 MB in RAM
+[11:57:01] month 5:   611,735 rows x 46 cols, 77 MB in RAM
+[11:57:07] month 6:   607,577 rows x 46 cols, 76 MB in RAM
+[11:57:13] month 7:   631,970 rows x 46 cols, 79 MB in RAM
+[11:57:18] month 8:   608,389 rows x 46 cols, 76 MB in RAM
+[11:57:18] DONE  load 8 monthly zips in 45.6 s
+[11:57:18] All files share 110 columns; we load 46; 64 not loaded
+[11:57:19] START write raw parquet
+[11:57:30] DONE  write raw parquet in 11.0 s
+[11:57:30] Rows: 4,728,732 (the Colab run had 4,728,732). Parquet: 131 MB
+[11:57:30] Date range: 2026-01-01 to 2026-08-31

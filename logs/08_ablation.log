@@ -1,0 +1,30 @@
+[12:16:46] START Model A: schedule features only
+[12:19:45] DONE  Model A: schedule features only in 178.8 s
+[12:19:48]    test ROC-AUC 0.7038, PR-AUC 0.4648
+[12:19:48] START Model A: history features only
+[12:21:54] DONE  Model A: history features only in 125.5 s
+[12:21:55]    test ROC-AUC 0.7095, PR-AUC 0.4698
+[12:21:55] START Model A: schedule + history (Model A)
+[12:24:47] DONE  Model A: schedule + history (Model A) in 171.2 s
+[12:24:48]    test ROC-AUC 0.7231, PR-AUC 0.4917
+[12:24:48] START Model B: departure delay only
+[12:25:56] DONE  Model B: departure delay only in 67.9 s
+[12:25:58]    test ROC-AUC 0.9336, PR-AUC 0.9069
+[12:25:58] START Model B: departure features only (delay, taxi-out, wheels-off hour, taxi excess)
+[12:27:59] DONE  Model B: departure features only (delay, taxi-out, wheels-off hour, taxi excess) in 121.4 s
+[12:28:00]    test ROC-AUC 0.9663, PR-AUC 0.9492
+[12:28:00] START Model B: schedule + history (no departure information)
+[12:30:02] DONE  Model B: schedule + history (no departure information) in 121.4 s
+[12:30:03]    test ROC-AUC 0.7049, PR-AUC 0.4577
+[12:30:03] START Model B: schedule + history + departure (Model B)
+[12:33:35] DONE  Model B: schedule + history + departure (Model B) in 211.5 s
+[12:33:36]    test ROC-AUC 0.9704, PR-AUC 0.9547
+[12:33:36] 
+model                                                             feature_set  n_features  rounds  test_roc_auc  test_pr_auc  test_base_rate
+    A                                                  schedule features only          12     191        0.7038       0.4648          0.2798
+    A                                                   history features only          10      52        0.7095       0.4698          0.2798
+    A                                            schedule + history (Model A)          22     135        0.7231       0.4917          0.2798
+    B                                                    departure delay only           1      35        0.9336       0.9069          0.2761
+    B departure features only (delay, taxi-out, wheels-off hour, taxi excess)           4     193        0.9663       0.9492          0.2761
+    B                           schedule + history (no departure information)          22     204        0.7049       0.4577          0.2761
+    B                                schedule + history + departure (Model B)          26     396        0.9704       0.9547          0.2761

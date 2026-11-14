@@ -1,0 +1,30 @@
+[11:58:19] Loaded 4,728,732 rows (all flights; history features need cancelled flights too)
+[11:58:19] START leakage (perturbation) test
+[11:58:32] origin_delay_rate_7d           unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+origin_flights_7d              unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+origin_delay_rate_1d           unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+origin_cancel_rate_7d          unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+origin_hour_delay_rate_28d     unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+origin_hour_flights_28d        unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+carrier_delay_rate_30d         unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+route_delay_rate_30d           unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+route_flights_30d              unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+network_delay_rate_1d          unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+[11:58:32] LEAKAGE TEST PASSED
+[11:58:32] DONE  leakage (perturbation) test in 13.5 s
+[11:58:32] START assemble feature table
+[11:58:36] DONE  assemble feature table in 4.0 s
+[11:58:37] train 2026-01-01..2026-05-31 (2,807,426 rows) | val 2026-06-01..2026-06-30 (595,195) | test 2026-07-01..2026-08-31 (1,206,245)
+[11:58:37] train DepDel15 rate 0.2165 | ArrDel15 rate 0.2136
+[11:58:37] val   DepDel15 rate 0.2654 | ArrDel15 rate 0.2571
+[11:58:37] test  DepDel15 rate 0.2798 | ArrDel15 rate 0.2761
+[11:58:38] Feature missing share:
+origin_delay_rate_7d          0.37
+origin_delay_rate_1d          0.37
+origin_cancel_rate_7d         0.37
+origin_hour_delay_rate_28d    0.37
+carrier_delay_rate_30d        0.37
+route_delay_rate_30d          0.37
+network_delay_rate_1d         0.37
+taxi_out_excess               0.37
+[11:58:45] Saved features_2026.parquet: 4,608,866 rows x 35 columns, 121 MB

@@ -1,0 +1,87 @@
+[12:14:46] Model A: target y_dep15, 22 features, profile 'full', 14 threads
+[12:14:47] rows: train 2,807,426 | val 595,195 | test 1,206,245; positive rate 0.217 / 0.265 / 0.280
+[12:14:47] START fit logreg
+[12:15:07] DONE  fit logreg in 20.1 s
+[12:15:08] logreg: validation ROC-AUC 0.7251, PR-AUC 0.4782
+[12:15:08] START fit logreg_balanced
+[12:15:30] DONE  fit logreg_balanced in 22.4 s
+[12:15:31] logreg_balanced: validation ROC-AUC 0.7242, PR-AUC 0.4746
+[12:15:31] START fit random_forest
+[12:26:59] DONE  fit random_forest in 688.0 s
+[12:26:59] random_forest: validation ROC-AUC 0.7305, PR-AUC 0.4890
+[12:26:59] START fit xgb_d5_lr0.05
+[12:28:42]    xgb_d5_lr0.05: best iteration 185
+[12:28:43] DONE  fit xgb_d5_lr0.05 in 103.6 s
+[12:28:44] xgb_d5_lr0.05: validation ROC-AUC 0.7316, PR-AUC 0.4905
+[12:28:44] START fit xgb_d6_lr0.05
+[12:30:50]    xgb_d6_lr0.05: best iteration 229
+[12:30:52] DONE  fit xgb_d6_lr0.05 in 127.5 s
+[12:30:52] xgb_d6_lr0.05: validation ROC-AUC 0.7329, PR-AUC 0.4915
+[12:30:53] START fit xgb_d7_lr0.05
+[12:32:44]    xgb_d7_lr0.05: best iteration 182
+[12:32:46] DONE  fit xgb_d7_lr0.05 in 113.3 s
+[12:32:47] xgb_d7_lr0.05: validation ROC-AUC 0.7333, PR-AUC 0.4909
+[12:32:47] START fit xgb_d8_lr0.05
+[12:34:14]    xgb_d8_lr0.05: best iteration 144
+[12:34:15] DONE  fit xgb_d8_lr0.05 in 88.6 s
+[12:34:16] xgb_d8_lr0.05: validation ROC-AUC 0.7331, PR-AUC 0.4891
+[12:34:16] START fit xgb_d10_lr0.05
+[12:35:49]    xgb_d10_lr0.05: best iteration 173
+[12:35:50] DONE  fit xgb_d10_lr0.05 in 94.3 s
+[12:35:51] xgb_d10_lr0.05: validation ROC-AUC 0.7327, PR-AUC 0.4868
+[12:35:51] START fit xgb_d8_lr0.1
+[12:36:42]    xgb_d8_lr0.1: best iteration 100
+[12:36:43] DONE  fit xgb_d8_lr0.1 in 52.1 s
+[12:36:43] xgb_d8_lr0.1: validation ROC-AUC 0.7318, PR-AUC 0.4870
+[12:36:44] Best XGBoost configuration on June: xgb_d6_lr0.05 (validation PR-AUC 0.4915)
+[12:36:44] START fit xgb_weighted
+[12:38:12] DONE  fit xgb_weighted in 88.7 s
+[12:38:13] xgb_weighted: validation ROC-AUC 0.7337, PR-AUC 0.4942
+[12:38:28] RESULTS Model A (full) on the TEST months (threshold = cost-based, chosen on June; FN costs 3x FP):
+              model  fit_seconds  val_roc_auc  test_roc_auc  test_pr_auc  test_brier  test_threshold  test_precision  test_recall  test_f1
+ baseline_base_rate          0.0       0.5000        0.5000       0.2798      0.2055            1.10          0.0000       0.0000   0.0000
+      baseline_rule          0.0       0.6993        0.6998       0.4499      0.1820            0.23          0.3807       0.7908   0.5140
+             logreg         20.1       0.7251        0.7190       0.4857      0.1776            0.23          0.3838       0.8037   0.5196
+    logreg_balanced         22.4       0.7242        0.7192       0.4842      0.2588            0.52          0.3885       0.7942   0.5218
+      random_forest        688.0       0.7305        0.7216       0.4889      0.1779            0.25          0.3748       0.8294   0.5163
+           xgb_best        127.5       0.7329        0.7229       0.4897      0.1794            0.25          0.3823       0.8124   0.5199
+       xgb_weighted         88.7       0.7337        0.7232       0.4909      0.2726            0.54          0.3811       0.8180   0.5200
+xgb_best_calibrated        127.5       0.7330        0.7229       0.4855      0.1782            0.25          0.3786       0.8225   0.5185
+[12:38:28] START bootstrap AUC difference XGBoost vs random forest
+[12:39:41] DONE  bootstrap AUC difference XGBoost vs random forest in 72.9 s
+[12:39:41] Bootstrap (n=300,000): RF AUC 95% CI [0.7193 0.7235], XGB AUC 95% CI [0.721  0.7249], XGB minus RF: 0.0014, 95% CI [0.0009 0.002 ]
+[12:39:41] Calibration on test (deciles), raw XGBoost:
+ mean_pred  observed      n
+     0.081     0.066 120625
+     0.130     0.109 120624
+     0.177     0.149 120625
+     0.224     0.190 120624
+     0.272     0.234 120625
+     0.325     0.277 120624
+     0.386     0.330 120624
+     0.461     0.387 120625
+     0.549     0.467 120624
+     0.685     0.589 120625
+[12:39:41] XGBoost feature importance (gain), top 12:
+origin_hour_delay_rate_28d    1066.2
+sched_dep_hour                 668.6
+origin_delay_rate_1d           355.2
+sched_arr_hour                 239.4
+route_delay_rate_30d           225.1
+day_of_week                    181.3
+network_delay_rate_1d          167.5
+carrier_delay_rate_30d         160.4
+month                          153.7
+carrier_code                   135.3
+day_of_month                   125.8
+holiday_period                  88.1
+[12:39:43] Test ROC-AUC by UA hub:
+Origin     n  base_rate  roc_auc
+   DEN 19431     0.2708   0.7109
+   EWR 10808     0.2805   0.6625
+   IAD  6233     0.2150   0.6809
+   IAH 12059     0.2269   0.6558
+   LAX  5427     0.1844   0.6571
+   ORD 18968     0.2818   0.6981
+   SFO 11435     0.2797   0.6457
+[12:39:43] Model A finished.

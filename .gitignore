@@ -1,0 +1,48 @@
+# ---- Large data: never commit (GitHub rejects files >100 MB) ----
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.zip
+*.parquet
+*.csv
+# Small aggregated files used by Power BI ARE allowed (keep them < ~5 MB each)
+!data/aggregates/*.csv
+!data/aggregates/.gitkeep
+
+# ---- Model artefacts (large, reproducible from code) ----
+*.pkl
+*.joblib
+*.model
+*.ubj
+
+# ---- Python / Jupyter noise ----
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+env/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ---- Power BI temp/cache (keep the .pbix only if < 100 MB) ----
+*.pbi*.tmp
+
+# ---- Model intermediates (large, reproducible) ----
+models/preds_*.npz
+models/test_predictions_*.parquet
+logs/*.done
+.claude/
+
+# Small result tables in reports/ are part of the deliverable
+!reports/*.csv
+
+# The two small parquet tables the dashboard reads are part of the repository
+!data/aggregates/*.parquet
+
+# Personal notes and interview preparation: kept on disk, not published
+private_notes/

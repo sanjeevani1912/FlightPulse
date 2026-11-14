@@ -1,0 +1,8 @@
+model,feature_set,n_features,rounds,test_roc_auc,test_pr_auc,test_base_rate
+A,schedule features only,12,191,0.7038211319402788,0.464777827468257,0.27977815
+A,history features only,10,52,0.7094678023256559,0.46977722556861495,0.27977815
+A,schedule + history (Model A),22,135,0.7230933642574257,0.49172110344746206,0.27977815
+B,departure delay only,1,35,0.9335947332912591,0.9068573085422706,0.27614373
+B,"departure features only (delay, taxi-out, wheels-off hour, taxi excess)",4,193,0.9662622854375681,0.9492250950157698,0.27614373
+B,schedule + history (no departure information),22,204,0.704874618290389,0.4577228052708315,0.27614373
+B,schedule + history + departure (Model B),26,396,0.9703918534098102,0.9547285489129899,0.27614373

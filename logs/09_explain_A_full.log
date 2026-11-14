@@ -1,0 +1,46 @@
+[13:27:00] Explaining Model A on a random sample of 20,000 test flights
+[13:27:00] START SHAP values
+[13:27:09] DONE  SHAP values in 8.4 s
+[13:27:09] Global importance (mean |SHAP|), top 12:
+                   feature  mean_abs_shap
+            sched_dep_hour         0.2562
+origin_hour_delay_rate_28d         0.2479
+      route_delay_rate_30d         0.1738
+      origin_delay_rate_1d         0.1560
+    carrier_delay_rate_30d         0.1541
+     network_delay_rate_1d         0.1152
+            sched_arr_hour         0.1119
+              carrier_code         0.0985
+                     month         0.0847
+               day_of_week         0.0845
+              day_of_month         0.0664
+     origin_cancel_rate_7d         0.0474
+[13:27:16] # Model A explanations
+
+## Global importance (mean |SHAP|)
+```
+                   feature  mean_abs_shap
+            sched_dep_hour         0.2562
+origin_hour_delay_rate_28d         0.2479
+      route_delay_rate_30d         0.1738
+      origin_delay_rate_1d         0.1560
+    carrier_delay_rate_30d         0.1541
+     network_delay_rate_1d         0.1152
+            sched_arr_hour         0.1119
+              carrier_code         0.0985
+                     month         0.0847
+               day_of_week         0.0845
+```
+
+## correct high-risk
+WN ATL-LAS on 2026-07-20, scheduled hour 20; predicted risk 88.7%; actual: delayed 15+ min.
+Top contributions: network_delay_rate_1d +0.54; carrier_delay_rate_30d +0.49; origin_delay_rate_1d +0.40; origin_hour_delay_rate_28d +0.38; route_delay_rate_30d +0.32; sched_dep_hour +0.24; carrier_code +0.22; month +0.21
+
+## false alarm
+WN DEN-SMF on 2026-08-17, scheduled hour 19; predicted risk 89.0%; actual: on time.
+Top contributions: origin_hour_delay_rate_28d +0.59; carrier_delay_rate_30d +0.54; route_delay_rate_30d +0.40; origin_delay_rate_1d +0.35; sched_dep_hour +0.30; carrier_code +0.26; month +0.24; day_of_month +0.22
+
+## missed delay
+WN SJC-LGB on 2026-07-08, scheduled hour 6; predicted risk 3.7%; actual: delayed 15+ min.
+Top contributions: sched_dep_hour -0.74; origin_hour_delay_rate_28d -0.52; sched_arr_hour -0.25; carrier_code -0.12; origin_delay_rate_1d -0.12; carrier_delay_rate_30d +0.11; day_of_month -0.11; crs_elapsed -0.07
+

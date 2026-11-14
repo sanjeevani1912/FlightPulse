@@ -1,0 +1,123 @@
+[11:57:39] Loaded 4,728,732 rows x 46 columns (the Colab run had 4,728,732 x 46)
+[11:57:39] [OK  ] rows that are BOTH cancelled and diverted: 0 of 4,728,732 (0.000%)
+[11:57:41] Flight status counts: {'Completed': 4608866, 'Cancelled': 103925, 'Diverted': 15941}
+[11:57:41] (Colab run: Completed 4,608,866 / Cancelled 103,925 / Diverted 15,941)
+[11:57:41] START structure and validity checks
+[11:57:43] [OK  ] rows sharing the same flight key (date+airline+flight no.+route+scheduled time): 0 of 4,728,732 (0.000%)
+[11:57:46] [OK  ] identical rows on key + tail + dep/arr time + status columns: 0 of 4,728,732 (0.000%)
+[11:57:46] [OK  ] Year != 2026: 0 of 4,728,732 (0.000%)
+[11:57:46] [OK  ] Quarter disagrees with Month: 0 of 4,728,732 (0.000%)
+[11:57:46] [OK  ] Month/DayofMonth disagree with FlightDate: 0 of 4,728,732 (0.000%)
+C:/Users/<user>\Downloads\FlightDelayProject\scripts\02_quality_and_clean.py:52: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  (df.DayOfWeek != df.FlightDate.dt.dayofweek + 1).sum(), N0)
+[11:57:46] [OK  ] DayOfWeek disagrees with FlightDate (Monday=1): 0 of 4,728,732 (0.000%)
+[11:57:48] [OK  ] Reporting_Airline != IATA_CODE_Reporting_Airline: 0 of 4,728,732 (0.000%)
+[11:57:51] [OK  ] Origin == Dest: 0 of 4,728,732 (0.000%)
+[11:57:51] [OK  ] CRSDepTime: not a valid hhmm time: 0 of 4,728,732 (0.000%)
+[11:57:51] [OK  ] CRSArrTime: not a valid hhmm time: 0 of 4,728,732 (0.000%)
+[11:57:52] [OK  ] DepTime: not a valid hhmm time: 0 of 4,629,199 (0.000%)
+[11:57:52] [OK  ] ArrTime: not a valid hhmm time: 0 of 4,622,518 (0.000%)
+[11:57:52] [OK  ] WheelsOff: not a valid hhmm time: 0 of 4,625,304 (0.000%)
+[11:57:52] [OK  ] WheelsOn: not a valid hhmm time: 0 of 4,622,518 (0.000%)
+[11:57:52] Midnight written as 2400: {'CRSDepTime': 0, 'CRSArrTime': 2, 'DepTime': 508, 'ArrTime': 2599}
+[11:57:53] [FLAG] DepTimeBlk hour != CRSDepTime hour: 132,622 of 4,728,732 (2.805%)
+[11:57:53] [FLAG] ArrTimeBlk hour != CRSArrTime hour: 51,666 of 4,728,732 (1.093%)
+[11:57:53]    dep mismatches outside the 0001-0559 block: 0
+[11:57:53] DONE  structure and validity checks in 11.2 s
+[11:57:53] START delay consistency checks
+[11:57:53] [OK  ] DepDelayMinutes != max(DepDelay, 0): 0 of 4,628,765 (0.000%)
+[11:57:53] [OK  ] DepDel15 != (DepDelay >= 15): 0 of 4,628,765 (0.000%)
+[11:57:53] [OK  ] DepDelay missing but DepDel15 present (or reverse): 0 of 4,728,732 (0.000%)
+[11:57:53] [OK  ] ArrDelayMinutes != max(ArrDelay, 0): 0 of 4,608,866 (0.000%)
+[11:57:54] [OK  ] ArrDel15 != (ArrDelay >= 15): 0 of 4,608,866 (0.000%)
+[11:57:54] [OK  ] ArrDelay missing but ArrDel15 present (or reverse): 0 of 4,728,732 (0.000%)
+[11:57:54] [FLAG] DepDelay disagrees with the clock-implied delay (|delay| < 12 h): 18 of 4,628,765 (0.000%)
+[11:57:54]    mismatches with |delay| >= 12 h (the clock cannot represent these): 6,060
+[11:57:54]    gap values (60 = clock change; -1380 = 60 after midnight wrap): {60.0: 14, -1380.0: 3, -13.0: 1}
+[11:57:54]    dates: {'2026-03-07': 16, '2026-03-08': 1, '2026-06-14': 1}
+[11:57:54] [OK  ] ActualElapsedTime != TaxiOut + AirTime + TaxiIn (off by > 1 min): 0 of 4,608,866 (0.000%)
+[11:57:54] DONE  delay consistency checks in 1.8 s
+[11:57:54] START status, causes and tail-number checks
+[11:57:56] CancellationCode present by status:
+CancellationCode    False   True 
+status                           
+Completed         4608866       0
+Cancelled               0  103925
+Diverted            15941       0
+[11:57:57] Missing counts by status:
+status             Completed  Cancelled  Diverted
+DepTime                    0      99533         0
+DepDelay                   0      99967         0
+TaxiOut                    0     103428         0
+WheelsOff                  0     103428         0
+WheelsOn                   0     103925      2289
+TaxiIn                     0     103925      2289
+ArrTime                    0     103925      2289
+ArrDelay                   0     103925     15941
+AirTime                    0     103925     15941
+ActualElapsedTime          0     103925     15941
+CarrierDelay         3523048     103925     15941
+Tail_Number                0      14564         0
+[11:57:57] [OK  ] COMPLETED flights with missing DepDelay: 0 of 4,608,866 (0.000%)
+[11:57:57] [OK  ] COMPLETED flights with missing DepDel15: 0 of 4,608,866 (0.000%)
+[11:57:57] [OK  ] COMPLETED flights with missing TaxiOut: 0 of 4,608,866 (0.000%)
+[11:57:57] [OK  ] COMPLETED flights with missing WheelsOff: 0 of 4,608,866 (0.000%)
+[11:57:57] [OK  ] COMPLETED flights with missing ArrDelay: 0 of 4,608,866 (0.000%)
+[11:57:57] [OK  ] COMPLETED flights with missing ArrDel15: 0 of 4,608,866 (0.000%)
+[11:57:57] Cancelled flights that still have a DepTime: 4,392
+[11:57:57] [OK  ] causes partly filled (some but not all five columns): 0 of 4,728,732 (0.000%)
+[11:57:59] Causes filled vs ArrDel15:
+col_0       False    True 
+ArrDel15                  
+0.0       3523047        0
+1.0             1  1085818
+NaN        119866        0
+[11:57:59] [FLAG] sum of 5 causes differs from ArrDelay by more than 1 min: 133 of 1,085,818 (0.012%)
+[11:57:59]    all five causes exactly 0 in 133 of those rows
+[11:57:59] Missing Tail_Number by status: {'Completed': 0, 'Cancelled': 14564, 'Diverted': 0}
+[11:57:59] [OK  ] Distance <= 0: 0 of 4,728,732 (0.000%)
+[11:57:59] [OK  ] TaxiOut < 0 or TaxiIn < 0: 0 of 4,728,732 (0.000%)
+[11:57:59] [OK  ] AirTime <= 0: 0 of 4,728,732 (0.000%)
+[11:57:59] [FLAG] CRSElapsedTime <= 0: 9 of 4,728,732 (0.000%)
+[11:58:01] Key numeric columns:
+                    count   mean    std    min  0.1%     1%    50%     99%   99.9%     max
+DepDelay        4628765.0   15.5   61.3  -66.0 -20.0  -14.0   -2.0   238.0   828.0  4380.0
+ArrDelay        4608866.0    9.3   63.4 -109.0 -51.0  -38.0   -6.0   236.0   823.0  4381.0
+TaxiOut         4625304.0   18.9   11.0    1.0   5.0    7.0   16.0    62.0   112.0   227.0
+TaxiIn          4622518.0    8.9    7.9    1.0   1.0    2.0    7.0    41.0    76.0   336.0
+AirTime         4608866.0  117.4   71.6    6.0  18.0   24.0  101.0   338.0   441.0   910.0
+CRSElapsedTime  4728730.0  151.2   73.1  -85.0  39.0   52.0  135.0   378.0   477.0  1384.0
+Distance        4728732.0  847.9  604.7   31.0  67.0  101.0  696.0  2615.0  3801.0  4983.0
+[11:58:01] DONE  status, causes and tail-number checks in 6.6 s
+[11:58:01] Quality report: 37 checks saved, 5 flagged
+[11:58:01] CLEAN R1 status column: 4,728,732 rows. Completed / Cancelled / Diverted
+[11:58:01] CLEAN R2 sched_dep_hour / sched_arr_hour: 4,728,732 rows. CRSArrTime==2400 mapped to hour 0: 2
+[11:58:02] CLEAN R3 CRSElapsedTime repaired: 45 rows. route median used: 45; left NaN: 0
+[11:58:02]    changed rows by status: {'Completed': 23, 'Diverted': 13, 'Cancelled': 9}
+[11:58:02]    examples:
+        FlightDate Reporting_Airline Origin Dest  Distance     status  before  after
+210320  2026-01-04                F9    JFK  CVG     589.0  Cancelled   331.0  139.0
+264250  2026-01-01                WN    PHX  LAS     255.0   Diverted   -64.0   72.0
+265083  2026-01-01                WN    TUS  SAN     367.0  Cancelled   195.0   80.0
+328553  2026-01-14                WN    DAL  SAT     247.0   Diverted   -16.0   70.0
+334528  2026-01-15                WN    STL  DSM     259.0   Diverted   -14.0   70.0
+335581  2026-01-23                WN    BWI  MHT     377.0   Diverted   -44.0   90.0
+359725  2026-01-25                WN    STL  BNA     272.0   Diverted   171.0   70.0
+428416  2026-01-18                OO    PSC  PHX     962.0  Completed   681.0  168.0
+470445  2026-01-14                OO    DTW  TVC     207.0  Cancelled   278.0   72.0
+477588  2026-01-28                OO    SFO  RNO     192.0  Completed   171.0   74.0
+477695  2026-01-28                OO    ORD  BUF     474.0  Completed   254.0  105.0
+898874  2026-02-17                WN    OAK  BUR     325.0  Cancelled   -65.0   70.0
+1063966 2026-03-07                DL    ATL  ROC     749.0  Cancelled    62.0  125.0
+1151616 2026-03-31                F9    TPA  ATL     406.0  Completed   255.0  100.0
+1230195 2026-03-06                OO    DEC  ORD     156.0  Completed   385.0   70.0
+1289185 2026-03-13                OO    DEN  ATY     519.0  Completed     NaN  108.0
+1382909 2026-03-10                WN    LAS  SFO     414.0   Diverted    22.0  103.0
+1391241 2026-03-16                WN    GSP  BNA     265.0   Diverted   -17.0   75.0
+1443598 2026-03-04                WN    SAT  DAL     247.0   Diverted   -85.0   70.0
+1446620 2026-03-13                WN    BWI  ROC     277.0   Diverted   -17.0   80.0
+[11:58:03] CLEAN R4 use_model_a: 4,608,866 rows. completed flights 4,608,866; lost to a missing input 0
+[11:58:03] CLEAN R4 use_model_b: 4,608,866 rows. lost vs Model A: 0
+[11:58:03] START write clean parquet
+[11:58:15] DONE  write clean parquet in 12.1 s
+[11:58:15] Saved flights_2026_clean.parquet: 137 MB, 52 columns

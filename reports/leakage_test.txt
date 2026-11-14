@@ -1,0 +1,15 @@
+Perturbation test, cutoff 2026-04-15: all outcomes from the cutoff day onwards were randomised.
+Passing means no flight on or before the cutoff day has a feature that depends on the cutoff day or later.
+
+origin_delay_rate_7d           unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+origin_flights_7d              unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+origin_delay_rate_1d           unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+origin_cancel_rate_7d          unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+origin_hour_delay_rate_28d     unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+origin_hour_flights_28d        unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+carrier_delay_rate_30d         unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+route_delay_rate_30d           unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+route_flights_30d              unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+network_delay_rate_1d          unchanged for flights on/before 2026-04-15: True   (sensitive: changes for later flights: True)
+
+RESULT: PASS
