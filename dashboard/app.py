@@ -69,7 +69,7 @@ section[data-testid="stSidebar"] .block-container {{ padding-top: 1.4rem; }}
 .side-brand {{ font-size: 19px; font-weight: 700; color: {NAVY}; letter-spacing: -0.01em; }}
 .side-brand span {{ color: {BLUE}; }}
 .side-sub {{ font-size: 12px; color: {MUTED}; margin: 2px 0 14px; }}
-.side-label {{ font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: {MUTED}; margin: 6px 0 -4px; }}
+.side-label {{ font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: {MUTED}; margin: 12px 0 6px; }}
 
 .hero {{ background: linear-gradient(120deg, {NAVY} 0%, #0B3F7A 55%, {BLUE} 100%); color: #fff; border-radius: 14px;
          padding: 22px 28px 18px; margin-bottom: 16px; }}
@@ -325,6 +325,7 @@ with tabs[2]:
         fig = go.Figure(go.Heatmap(z=piv.values * 100, x=piv.columns, y=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
                                    colorscale=[[0, "#B93A32"], [0.5, "#F6F1E4"], [1, "#1B7F5C"]], colorbar=dict(title="OTP %", thickness=12), xgap=2, ygap=2))
         fig.update_layout(title=f"{ap}: daily arrival OTP, all airlines", xaxis_title="Week of 2026")
+        fig.update_yaxes(autorange="reversed")       # Monday at the top, like a calendar
         show(fig, 300, legend=False)
     st.markdown("<div class='note'>Cause minutes are only recorded for flights that arrived 15 or more minutes late.</div>", unsafe_allow_html=True)
 
