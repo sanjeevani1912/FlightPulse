@@ -55,7 +55,11 @@ st.set_page_config(page_title="FlightPulse | Operations control dashboard", layo
 st.markdown(f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-html, body, .stApp, [class*="st-"], button, input, textarea {{ font-family: 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }}
+html, body, .stApp, .stMarkdown, p, label, h1, h2, h3, h4, input, textarea, [data-baseweb="tab"], [data-testid="stMarkdownContainer"]
+    {{ font-family: 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }}
+/* keep Streamlit's own icon font, otherwise icons show up as raw text such as "keyboard_double_arrow_right" */
+[data-testid="stIconMaterial"], .material-icons, .material-symbols-rounded, [class*="material-symbols"], [data-testid="stExpanderToggleIcon"]
+    {{ font-family: 'Material Symbols Rounded', 'Material Icons' !important; }}
 .stApp {{ background: #F4F6FA; color: {INK}; }}
 .block-container {{ padding-top: 1.2rem; padding-bottom: 3rem; max-width: 1320px; }}
 #MainMenu, footer {{ visibility: hidden; }}
@@ -120,21 +124,24 @@ def need_files(*paths):
         st.stop()
 
 
-def theme(fig, height=360, legend=True):
-    """One chart style everywhere: white panel, light grid, left-aligned title, restrained colours."""
+def theme(fig, height=360, legend=True, bottom=None):
+    """One chart style everywhere: white panel, light grid, left-aligned title, restrained colours.
+    The legend sits at the bottom edge of the figure (never on top of the title) and the bottom margin reserves room for it."""
+    b = bottom if bottom is not None else (88 if legend else 16)
     fig.update_layout(template="plotly_white", height=height, paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF",
-                      margin=dict(l=14, r=14, t=56, b=14), colorway=[BLUE, SKY, SLATE, "#1B7F5C", "#D99A00"],
+                      margin=dict(l=14, r=14, t=58, b=b), colorway=[BLUE, SKY, SLATE, "#1B7F5C", "#D99A00"],
                       font=dict(family="Inter, Segoe UI, Arial, sans-serif", size=12.5, color=INK),
-                      title=dict(x=0.0, xanchor="left", y=0.96, font=dict(size=15, color=NAVY)),
-                      legend=dict(orientation="h", y=1.1, x=1, xanchor="right", font=dict(size=11.5)) if legend else dict(),
+                      title=dict(x=0.0, xanchor="left", y=0.97, yanchor="top", font=dict(size=15, color=NAVY)),
+                      legend=dict(orientation="h", xref="container", x=0, xanchor="left", yref="container", y=0, yanchor="bottom",
+                                  font=dict(size=11.5), title_text="") if legend else dict(),
                       showlegend=legend, hoverlabel=dict(bgcolor=NAVY, font_color="#FFFFFF", bordercolor=NAVY))
     fig.update_xaxes(showline=True, linecolor="#D5DCE6", gridcolor=GRID, zeroline=False, title_font=dict(size=12, color=MUTED))
     fig.update_yaxes(gridcolor=GRID, zeroline=False, title_font=dict(size=12, color=MUTED))
     return fig
 
 
-def show(fig, height=360, legend=True):
-    st.plotly_chart(theme(fig, height, legend), width="stretch", config={"displayModeBar": False})
+def show(fig, height=360, legend=True, bottom=None):
+    st.plotly_chart(theme(fig, height, legend, bottom), width="stretch", config={"displayModeBar": False})
 
 
 def section(title, sub=""):
@@ -354,7 +361,7 @@ with tabs[4]:
             if len(row):
                 fig.add_annotation(x=row.pca_x.iloc[0], y=row.pca_y.iloc[0], text=f"<b>{h}</b>", showarrow=False, font=dict(color=NAVY, size=11), yshift=15)
         fig.update_layout(xaxis_title="Component 1", yaxis_title="Component 2", legend_title_text="")
-        show(fig, 520)
+        show(fig, 600, bottom=150)
     with st.container(border=True):
         st.markdown("**What each profile means**")
         st.dataframe(prof[["cluster_id", "cluster_name", "airports", "ua_hubs", "dep_delay_rate", "avg_taxi_out", "cancel_rate", "actions"]].rename(columns={
